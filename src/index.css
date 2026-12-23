@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
 
+/* Phones on their side: wide, but with very little height to spare. */
+@custom-variant short (@media (max-height: 500px) and (orientation: landscape));
+
 @theme {
   --color-ink: #0a0a09;
   --color-ink-2: #141412;
@@ -26,6 +29,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    scrollbar-color: var(--color-mute-ink) var(--color-ink);
   }
 
   body {
@@ -137,6 +141,47 @@
     }
   }
 
+  /* The hero's 3D world covers the flat heading and portrait, which stay in place to position it.
+     Its first frame is identical to them, so the swap is a hard cut that nobody can see. */
+  .hero-world,
+  .hero.alive .hero-flat {
+    opacity: 0;
+  }
+
+  .hero.alive .hero-world {
+    opacity: 1;
+  }
+
+  .hero-play {
+    display: none;
+  }
+
+  /* With the world running the name stands on a black mirror, and scrolling dives through the hero
+     into the next section, which waits underneath until the camera arrives. */
+  html.dive .hero-name {
+    padding-bottom: clamp(24px, 8svh, 84px);
+  }
+
+  /* At the wheel in Commit City, the page's own interface gets out of the way. */
+  html.driving [data-parked] {
+    display: none !important;
+  }
+
+  html.dive .hero-play {
+    display: flex;
+  }
+
+  html.dive #beyond {
+    position: relative;
+    z-index: 5;
+    margin-top: -100svh;
+    visibility: hidden;
+  }
+
+  html.dive.landed #beyond {
+    visibility: visible;
+  }
+
   .word-mask {
     overflow: clip;
     padding-top: 0.32em;
@@ -156,6 +201,16 @@
     50% { opacity: 0.3; }
   }
 
+  .sound-bar {
+    transform-origin: bottom;
+    animation: sound-bar 0.8s ease-in-out infinite alternate;
+  }
+
+  @keyframes sound-bar {
+    from { transform: scaleY(0.25); }
+    to { transform: scaleY(1); }
+  }
+
   /* Project cards stack on top of each other on large screens. */
   .stack-card {
     position: relative;
@@ -166,6 +221,47 @@
       position: sticky;
       top: 8vh;
       height: 84vh;
+    }
+  }
+
+  /* The console drops in from the top edge, Quake style. */
+  .terminal {
+    position: fixed;
+    inset: 0 0 auto;
+    width: 100%;
+    max-width: none;
+    height: min(72svh, 640px);
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-bottom: 3px solid var(--color-taxi);
+    background: color-mix(in srgb, var(--color-ink) 94%, transparent);
+    backdrop-filter: blur(14px);
+    translate: 0 -101%;
+    transition:
+      translate 0.55s var(--ease-expo),
+      overlay 0.55s allow-discrete,
+      display 0.55s allow-discrete;
+  }
+
+  .terminal[open] {
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .terminal[open] {
+      translate: 0 -101%;
+    }
+  }
+
+  .terminal::backdrop {
+    background: rgb(0 0 0 / 0.55);
+  }
+
+  @media (max-width: 767px) {
+    .terminal {
+      height: 88dvh;
     }
   }
 
@@ -305,13 +401,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .blink {
+  .blink,
+  .sound-bar {
     animation: none;
   }
 
   *,
   *::before,
   *::after {
-    transition-duration: 0.01ms !important;
+    transition: none !important; /* Not a tiny duration: that would delay what scripts measure. */
   }
 }

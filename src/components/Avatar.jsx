@@ -1,15 +1,12 @@
 import { useRef } from "react";
 import { gsap, useGSAP, MOTION, finePointer, whileVisible } from "../lib/gsap";
+import { EYES } from "../lib/eyes";
 
-// The 3D-rendered Apurba whose eyes follow your cursor. One picture plus two loose irises:
-// the base has empty eyes, and each iris slides around behind an eye-shaped stencil, so it
-// tucks under the eyelids like a real eye. Layers come from public/img/avatar/.
+// The 3D-rendered Apurba. One picture plus two loose irises: the base has empty eyes, and each iris
+// slides around behind an eye-shaped stencil, so it tucks under the eyelids like a real eye. Layers
+// come from public/img/avatar/. This flat version shows first and wherever WebGL can't run; the
+// hero's world (src/lib/world) rebuilds the same picture in relief.
 const SIZE = { w: 1128, h: 1146 };
-// Positions in % of the picture: eye box [left, top, width, height] and iris [centre x, centre y, diameter].
-const EYES = [
-  { name: "left", box: [33.457, 40.471, 10.638, 7.068], iris: [39.537, 44.019, 7.181] },
-  { name: "right", box: [56.011, 40.471, 11.117, 6.911], iris: [60.478, 43.995, 6.968] },
-];
 // How far the irises travel, in % of their own size.
 const REACH = { x: 20, up: 9, down: 8.5 };
 
@@ -58,8 +55,6 @@ function Eye({ name, box, iris }) {
     </div>
   );
 }
-
-export const AVATAR_RATIO = SIZE.w / SIZE.h;
 
 export default function Avatar({ className = "" }) {
   const root = useRef(null);
@@ -165,7 +160,7 @@ export default function Avatar({ className = "" }) {
         <img
           src="/img/avatar/base.webp"
           srcSet="/img/avatar/base-560.webp 560w, /img/avatar/base-840.webp 840w, /img/avatar/base.webp 1128w"
-          sizes="(min-width: 640px) 90vh, 77vw"
+          sizes="(min-width: 640px) min(90vh, 62vw), 77vw"
           alt=""
           width={SIZE.w}
           height={SIZE.h}

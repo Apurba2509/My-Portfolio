@@ -5,7 +5,7 @@
 import { about, faq, journey, moreWork, projects, site, socials, stack } from "../data/content";
 import { scrollToTarget } from "./smooth";
 
-const SECTIONS = ["top", "about", "work", "journey", "stack", "faq", "contact"];
+const SECTIONS = ["top", "about", "work", "city", "journey", "stack", "faq", "contact"];
 const plain = (text) => text.replace(/\*/g, "");
 
 const TOOLS = [

@@ -10,10 +10,15 @@
       as="image"
       href="/img/avatar/base.webp"
       imagesrcset="/img/avatar/base-560.webp 560w, /img/avatar/base-840.webp 840w, /img/avatar/base.webp 1128w"
-      imagesizes="(min-width: 640px) 90vh, 77vw"
+      imagesizes="(min-width: 640px) min(90vh, 62vw), 77vw"
       type="image/webp"
       fetchpriority="high"
     />
+    <!-- The eyes are separate layers; have them ready with the face, not a moment after it. -->
+    <link rel="preload" as="image" href="/img/avatar/iris-left.webp" type="image/webp" />
+    <link rel="preload" as="image" href="/img/avatar/iris-right.webp" type="image/webp" />
+    <link rel="preload" as="image" href="/img/avatar/eye-left.png" type="image/png" crossorigin />
+    <link rel="preload" as="image" href="/img/avatar/eye-right.png" type="image/png" crossorigin />
     <script>
       // Before the first paint: skip the loader for repeat visits and reduced motion,
       // otherwise hold the page still while it plays.

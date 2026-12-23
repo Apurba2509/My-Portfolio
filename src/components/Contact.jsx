@@ -5,6 +5,7 @@ import { emailjs, site, socials } from "../data/content";
 import { Arrow } from "./Icons";
 import LocalTime from "./LocalTime";
 import Magnetic from "./Magnetic";
+import Receipt from "./Receipt";
 import SplitReveal from "./SplitReveal";
 
 // `agent` is the WebMCP description an AI agent sees for each field (see the form below).
@@ -173,22 +174,27 @@ export default function Contact() {
   };
 
   return (
-    <footer id="contact" ref={root} data-theme="taxi" aria-labelledby="contact-title" className="on-taxi relative overflow-clip bg-taxi text-ink">
+    <footer id="contact" ref={root} data-theme="taxi" aria-labelledby="contact-title" className="on-taxi relative -mt-px overflow-clip bg-taxi text-ink">
       <div className="px-5 pt-28 md:px-10 md:pt-40">
         <div className="label flex justify-between gap-6">
           <span>1.0 — Contact</span>
           <span>You made it to one.</span>
         </div>
 
-        <SplitReveal as="h2" id="contact-title" className="display mt-8 text-[clamp(4rem,12.5vw,13.5rem)]">
-          Let’s take it
-          {" "}<br />
-          from zero
-          {" "}<br />
-          <span className="inline-flex items-center gap-[0.12em]">
-            <Arrow /> one.
-          </span>
-        </SplitReveal>
+        <div className="flex flex-wrap items-start justify-between gap-x-10 gap-y-14">
+          <SplitReveal as="h2" id="contact-title" className="display mt-8 text-[clamp(4rem,12.5vw,13.5rem)]">
+            Let’s take it
+            {" "}<br />
+            from zero
+            {" "}<br />
+            <span className="inline-flex items-center gap-[0.12em]">
+              <Arrow /> one.
+            </span>
+          </SplitReveal>
+          <div className="mt-6 lg:mt-14 lg:mr-6">
+            <Receipt />
+          </div>
+        </div>
 
         <div className="mt-16 grid grid-cols-12 gap-x-6 gap-y-16 border-t border-ink/20 pt-8 md:mt-24">
           <div className="col-span-12 lg:col-span-6">
@@ -237,7 +243,7 @@ export default function Contact() {
             {site.location} — <LocalTime />
           </span>
           <span>Updated {site.updated}</span>
-          <span>Built with React, GSAP & Lenis</span>
+          <span>Built with React, GSAP & WebGPU</span>
           <button type="button" onClick={() => scrollToTarget(0, { duration: 2.2 })} className="link-draw uppercase">
             Back to top ↑
           </button>

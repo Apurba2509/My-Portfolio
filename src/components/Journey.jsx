@@ -6,6 +6,7 @@ import SplitReveal from "./SplitReveal";
 const pad = (n) => String(n).padStart(2, "0");
 
 const STYLE = {
+  Internship: "on-taxi bg-taxi text-ink border-ink/20",
   Hackathon: "bg-bone text-ink border-ink/20",
   Organizer: "on-taxi bg-taxi text-ink border-ink/20",
   Community: "bg-ink text-bone border-ink",
@@ -76,8 +77,8 @@ export default function Journey() {
             {" "}<br />
             keyboard
           </SplitReveal>
-          <p className="serif mt-6 max-w-[24ch] text-[clamp(1.4rem,2vw,2.1rem)] leading-[1.05]">
-            Hackathons shipped against the clock, communities I help run, and open source I contribute to.
+          <p className="serif mt-6 max-w-[26ch] text-[clamp(1.4rem,2vw,2.1rem)] leading-[1.05]">
+            An AWS internship, hackathons shipped against the clock, communities I help run, and open source I contribute to.
           </p>
           <div className="label mt-10 hidden items-center gap-4 lg:motion-safe:flex" aria-hidden="true">
             <span className="tabular">

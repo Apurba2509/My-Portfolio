@@ -29,13 +29,14 @@ export const site = {
   coords: "22.57°N 88.36°E",
   timeZone: "Asia/Kolkata",
   // Shown in the "Now" block and the footer, so visitors know the site is current.
-  updated: "Sep 2026",
+  updated: "Dec 2026",
   available: "Open to opportunities",
 };
 
 // `index` is the section number: the page counts from 0 to 1 as you scroll.
 export const nav = [
   { label: "Work", href: "#work", index: "0.4" },
+  { label: "City", href: "#city", index: "0.5" },
   { label: "Journey", href: "#journey", index: "0.6" },
   { label: "Stack", href: "#stack", index: "0.8" },
   { label: "Contact", href: "#contact", index: "1.0" },
@@ -93,6 +94,19 @@ export const projects = [
     ],
     poster: "cosmic",
     tone: "ink",
+  },
+  {
+    id: "shopassist",
+    title: "ShopAssist",
+    year: "2026",
+    kind: "AWS — Internship project",
+    tagline: "Can a chatbot take your order in Hindi? This one does.",
+    description:
+      "An electronics store you can talk to in English or Hindi, typed or spoken. Amazon Lex understands the request, Lambda does the work, and Bedrock answers what Lex can’t match. Led the team of six, and worked on the architecture, deployment and website.",
+    stack: ["Amazon Lex V2", "Lambda", "Bedrock", "DynamoDB", "Cognito", "React"],
+    links: [{ label: "Live site", href: "https://main.d2jwvudptdr1hk.amplifyapp.com" }],
+    poster: "shopassist",
+    tone: "taxi",
   },
   {
     id: "ritual",
@@ -191,8 +205,20 @@ export const moreWork = [
   },
 ];
 
+// Commit City: a year of GitHub activity as a 3D street. `handle` is whose year it draws; the
+// numbers come live from GitHub, with src/data/contributions.js as the starting point.
+export const city = {
+  intro: "A year on my GitHub, built as a street in Kolkata. Every building is one day. The taller it is, the more I shipped.",
+};
+
 // `when` is optional; leave it out when there is no date to show.
 export const journey = [
+  {
+    type: "Internship",
+    title: "AWS at Techno Main",
+    when: "2026",
+    detail: "BCA internship on AWS. Led a team of six to build ShopAssist, a shopping chatbot in English and Hindi.",
+  },
   {
     type: "Hackathon",
     title: "Google Solution Challenge",
@@ -285,7 +311,7 @@ export const faq = [
   },
   {
     q: "What projects has Apurba Das built?",
-    a: "Highlights include Cosmic Scroll, a scroll-driven WebGL experience; Ritual, an offline-first habit tracker in React Native; Crypto Tip Jar, a Stellar Soroban dApp; NaviGO, routing on Kolkata’s road network; Orbit AI, a Gemini chatbot for Android; and GestureFlow 3D, hand-gesture particles built with MediaPipe.",
+    a: "Highlights include ShopAssist, an online store on AWS with a chatbot that takes orders in English and Hindi; Cosmic Scroll, a scroll-driven WebGL experience; Ritual, an offline-first habit tracker in React Native; Crypto Tip Jar, a Stellar Soroban dApp; NaviGO, routing on Kolkata’s road network; Orbit AI, a Gemini chatbot for Android; and GestureFlow 3D, hand-gesture particles built with MediaPipe.",
   },
   {
     q: "Which hackathons and tech communities is Apurba Das part of?",
@@ -293,11 +319,15 @@ export const faq = [
   },
   {
     q: "Is Apurba Das open to internships and collaborations?",
-    a: "Yes. Apurba is open to internships, collaborations, hackathon teams and open-source work across web, mobile and cloud. The quickest way to get in touch is email (apurbadas2509@gmail.com) or LinkedIn.",
+    a: "Yes. Apurba led a team of six during a 2026 AWS internship at Techno Main Salt Lake, and is open to internships, collaborations, hackathon teams and open-source work across web, mobile and cloud. The quickest way to get in touch is email (apurbadas2509@gmail.com) or LinkedIn.",
   },
   {
     q: "How can I contact Apurba Das?",
     a: "Email apurbadas2509@gmail.com, message Apurba on LinkedIn at linkedin.com/in/apurbadas2509, or use the contact form on this site. Code and projects are on GitHub at github.com/Apurba2509.",
+  },
+  {
+    q: "How is Apurba Das’s portfolio website built?",
+    a: "With React 19, GSAP and hand-written shaders, and no 3D library. Highlights are a 3D name that shatters when clicked, a portrait that turns its head to follow the pointer, a scroll that flies into its eye, Commit City, a street built live from Apurba’s GitHub activity that visitors can drive through in a yellow Kolkata taxi, knocking down the buildings, a sculpture of 65,536 particles simulated with WebGPU compute, a ray-traced black hole and a terminal that answers questions with the browser’s on-device AI where it exists. The source is at github.com/Apurba2509/My-Portfolio.",
   },
 ];
 

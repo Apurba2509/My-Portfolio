@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { gsap, useGSAP, reducedMotion } from "../lib/gsap";
 import { getLenis, handleAnchor, scrollToTarget } from "../lib/smooth";
+import { isSoundOn, onSoundChange, setSound } from "../lib/sound";
 import { nav, site, socials } from "../data/content";
 import LocalTime from "./LocalTime";
 import { Arrow } from "./Icons";
@@ -21,6 +22,37 @@ function ScrambleLink({ href, label }) {
     <a href={href} onClick={handleAnchor} onPointerEnter={scramble} onFocus={scramble} className="inline-block py-1">
       <span ref={text}>{label}</span>
     </a>
+  );
+}
+
+function TerminalButton({ onClick }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label="Open the terminal"
+      aria-keyshortcuts="/"
+      className="label -my-px inline-flex items-center gap-2 border border-current px-2 py-[3px] transition-colors duration-300 hover:border-taxi hover:bg-taxi hover:text-ink"
+    >
+      <span aria-hidden="true">&gt;_</span>
+      <kbd aria-hidden="true" className="hidden opacity-60 lg:pointer-fine:inline">
+        /
+      </kbd>
+    </button>
+  );
+}
+
+function SoundToggle({ className = "" }) {
+  const on = useSyncExternalStore(onSoundChange, isSoundOn, () => false);
+  return (
+    <button type="button" aria-pressed={on} onClick={() => setSound(!on)} className={`label inline-flex items-center gap-2 py-1 whitespace-nowrap ${className}`}>
+      <span aria-hidden="true" className="flex h-3 items-end gap-[2px]">
+        {[0, 1, 2].map((i) => (
+          <span key={i} className={`w-[2px] bg-current ${on ? "sound-bar h-full" : "h-[3px]"}`} style={{ animationDelay: `${i * -0.27}s` }} />
+        ))}
+      </span>
+      Sound
+    </button>
   );
 }
 
@@ -45,7 +77,9 @@ function useNavState(header) {
       const below = document.elementsFromPoint(24, 32).find((el) => !header.current?.contains(el));
       const theme = below?.closest("[data-theme]")?.dataset.theme ?? current.theme;
       let hidden = current.hidden;
-      if (y > lastY + 6 && y > 160) hidden = true;
+      // The hero's flight into the eye plays without any interface on top of it.
+      const flying = document.documentElement.classList.contains("dive") && !document.documentElement.classList.contains("landed") && y > window.innerHeight * 0.12;
+      if (flying || (y > lastY + 6 && y > 160)) hidden = true;
       else if (y < lastY - 6 || y < 160) hidden = false;
       lastY = y;
       const next = { theme, hidden, solid: y > 40 };
@@ -70,7 +104,7 @@ function useNavState(header) {
   return state;
 }
 
-export default function Nav() {
+export default function Nav({ onTerminal }) {
   const [open, setOpen] = useState(false);
   const menuButton = useRef(null);
   const header = useRef(null);
@@ -80,6 +114,7 @@ export default function Nav() {
   return (
     <>
       <header
+        data-parked
         ref={header}
         className={`fixed inset-x-0 top-0 z-50 transition-[translate,background-color,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] focus-within:translate-y-0 ${skin.text} ${solid ? skin.bar : "bg-transparent"} ${hidden && !open ? "-translate-y-full" : ""}`}
       >
@@ -88,26 +123,28 @@ export default function Nav() {
             {site.name}
             <sup className="ml-0.5 text-[0.6em]">©26</sup>
           </a>
-          <p className="hidden py-1 whitespace-nowrap md:col-span-3 lg:block">
+          <p className="hidden py-1 whitespace-nowrap md:col-span-2 xl:col-span-3 lg:block">
             {site.location.split(",")[0]} — <LocalTime />
           </p>
-          <ul className="hidden justify-end gap-7 md:col-span-9 md:flex lg:col-span-6">
+          <ul className="hidden items-start justify-end gap-5 md:col-span-9 md:flex lg:col-span-7 lg:gap-7 xl:col-span-6">
             {nav.map((link) => (
               <li key={link.href}>
                 <ScrambleLink {...link} />
               </li>
             ))}
+            <li className="hidden lg:block">
+              <SoundToggle />
+            </li>
+            <li>
+              <TerminalButton onClick={onTerminal} />
+            </li>
           </ul>
-          <button
-            ref={menuButton}
-            type="button"
-            onClick={() => setOpen(true)}
-            aria-expanded={open}
-            aria-controls="menu"
-            className="label justify-self-end py-1 md:hidden"
-          >
-            Menu +
-          </button>
+          <div className="flex items-start gap-4 justify-self-end md:hidden">
+            <TerminalButton onClick={onTerminal} />
+            <button ref={menuButton} type="button" onClick={() => setOpen(true)} aria-expanded={open} aria-controls="menu" className="label py-1">
+              Menu +
+            </button>
+          </div>
         </nav>
       </header>
       <MobileMenu
@@ -190,7 +227,7 @@ function MobileMenu({ open, onClose }) {
               data-menu-link
               href={link.href}
               onClick={(e) => go(e, link.href)}
-              className="display flex items-baseline justify-between py-1 text-[19vw]"
+              className="display flex items-baseline justify-between py-1 text-[min(19vw,11.5svh)]"
             >
               {link.label}
               <span className="label">{link.index}</span>
@@ -205,6 +242,7 @@ function MobileMenu({ open, onClose }) {
             {s.label} <Arrow direction="up-right" />
           </a>
         ))}
+        <SoundToggle />
         <LocalTime className="py-1" />
       </div>
     </div>

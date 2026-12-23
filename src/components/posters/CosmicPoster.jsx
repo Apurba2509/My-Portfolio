@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { gsap, useGSAP, MOTION, playWhileVisible, rng } from "../../lib/gsap";
+import { whenNear } from "../../lib/gl";
 import PosterHud from "./PosterHud";
 
 const r = rng(11);
@@ -33,7 +34,8 @@ function Disk({ half }) {
   );
 }
 
-// A black hole with a flowing accretion disk and a scroll-driven depth gauge.
+// A black hole with a flowing accretion disk and a scroll-driven depth gauge. The drawing below is
+// what loads first; a ray-traced one (src/lib/black-hole.js) takes over where WebGL2 is available.
 export default function CosmicPoster() {
   const ref = useRef(null);
 
@@ -53,13 +55,47 @@ export default function CosmicPoster() {
             stagger: { each: 0.08, from: "random" },
           }),
         ];
-        playWhileVisible(ref.current, loops);
+        const watcher = playWhileVisible(ref.current, loops);
 
         gsap.fromTo(
           q("[data-marker]"),
           { y: 0 },
-          { y: 360, ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: true } }
+          {
+            y: 360,
+            ease: "none",
+            scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: true, onUpdate: (self) => hole?.fall(self.progress) },
+          }
         );
+
+        let hole = null;
+        const canvas = q("[data-hole]")[0];
+        const build = async () => {
+          const { createBlackHole } = await import("../../lib/black-hole");
+          hole = createBlackHole(canvas);
+          gsap.to(canvas, {
+            autoAlpha: 1,
+            duration: 1.2,
+            onComplete: () => {
+              watcher.kill();
+              loops.forEach((loop) => loop.kill());
+            },
+          });
+          return () => hole.destroy();
+        };
+        // Keep the drawing back unless the real one can't run, so the picture never changes in view.
+        const drawn = q("[data-drawn]");
+        gsap.set(drawn, { autoAlpha: 0 });
+        const stop = whenNear(ref.current, build, { canvas, onFail: () => gsap.set(drawn, { autoAlpha: 1 }) });
+        const look = (e) => {
+          const r = ref.current.getBoundingClientRect();
+          hole?.look(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2);
+        };
+        const poster = ref.current.parentElement;
+        poster.addEventListener("pointermove", look);
+        return () => {
+          stop();
+          poster.removeEventListener("pointermove", look);
+        };
       });
     },
     { scope: ref }
@@ -67,7 +103,7 @@ export default function CosmicPoster() {
 
   return (
     <div ref={ref} className="absolute inset-0 bg-[#050505]" aria-hidden="true">
-    <svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
+    <svg data-drawn viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
       <defs>
         <clipPath id="cosmic-back">
           <rect x="-100" y="-100" width="800" height="400" />
@@ -105,8 +141,9 @@ export default function CosmicPoster() {
         <circle cx="300" cy="300" r="92" fill="none" stroke="var(--color-bone)" strokeWidth="1.5" />
         <Disk half="front" />
       </g>
-
-
+    </svg>
+    <canvas data-hole className="absolute inset-0 h-full w-full opacity-0" />
+    <svg viewBox="0 0 600 600" preserveAspectRatio="xMaxYMid meet" className="absolute inset-0 h-full w-full">
       <g stroke="var(--color-bone)" strokeOpacity="0.5">
         {Array.from({ length: 37 }, (_, i) => (
           <line key={i} x1={i % 5 ? 566 : 556} x2="574" y1={120 + i * 10} y2={120 + i * 10} />

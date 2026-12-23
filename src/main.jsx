@@ -20,7 +20,7 @@ if (root.hasChildNodes()) hydrateRoot(root, app);
 else createRoot(root).render(app);
 
 console.log(
-  "%cAPURBA DAS%c\nBuilt from zero to one with React, GSAP & Lenis.\nPress G to see the grid.\nSource: https://github.com/Apurba2509/My-Portfolio",
+  "%cAPURBA DAS%c\nBuilt from zero to one with React, GSAP, WebGPU & WebGL2.\nPress / for the terminal, or G to see the grid.\nSource: https://github.com/Apurba2509/My-Portfolio",
   "font: 900 28px 'Archivo Variable', sans-serif; font-stretch: 62%; color: #0a0a09; background: #ffd100; padding: 4px 10px;",
   "font: 12px 'JetBrains Mono Variable', monospace; line-height: 1.6;"
 );
